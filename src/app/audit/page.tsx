@@ -6,10 +6,32 @@ import { ArrowRight } from "lucide-react";
 export default function AuditPage() {
   const [form, setForm] = useState({ name: "", email: "", website: "", goals: "" });
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+    setError("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          service: "Free Digital Audit",
+          message: form.goals || `Audit requested for ${form.website}`,
+        }),
+      });
+
+      if (!res.ok) throw new Error("Submission failed");
+      setSubmitted(true);
+    } catch {
+      setError("Something went wrong. Please email us directly at hello@braganda.co.uk");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -142,10 +164,14 @@ export default function AuditPage() {
               </div>
               <button
                 type="submit"
-                className="w-full bg-[#B12500] text-white font-heading font-bold text-sm uppercase tracking-[1.4px] px-6 py-4 hover:bg-[#8f1d00] transition-colors flex items-center justify-center gap-2"
+                disabled={loading}
+                className="w-full bg-[#B12500] text-white font-heading font-bold text-sm uppercase tracking-[1.4px] px-6 py-4 hover:bg-[#8f1d00] transition-colors flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                Request Free Audit <ArrowRight className="w-4 h-4" />
+                {loading ? "Sending..." : <>Request Free Audit <ArrowRight className="w-4 h-4" /></>}
               </button>
+              {error && (
+                <p className="font-body text-sm text-[#B12500] text-center">{error}</p>
+              )}
               <p className="font-body text-xs text-[#737373] text-center">
                 No obligation. We&apos;ll send your report within 2 business days.
               </p>

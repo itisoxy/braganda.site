@@ -3,40 +3,53 @@ import { Resend } from "resend";
 import { createClient } from "@supabase/supabase-js";
 
 export async function POST(req: NextRequest) {
-  const { name, email, company, service, message } = await req.json();
+  const { name, email, company, service, phone, website, goals, message } = await req.json();
+  const submittedAt = new Date().toISOString();
+  const finalMessage = message || goals || "";
 
-  if (!name || !email || !message) {
+  if (!name || !email || !finalMessage) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
 
   const errors: string[] = [];
 
-  // Log to Google Sheets via Apps Script
+  // Log to Google Sheets via Apps Script. Fail loudly if this core integration is not working.
   try {
     const scriptUrl = process.env.GOOGLE_SCRIPT_URL ?? "";
 
-    if (scriptUrl.startsWith("https://script.google.com/")) {
-      const response = await fetch(scriptUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          company: company || "",
-          service: service || "",
-          message,
-          submittedAt: new Date().toISOString(),
-        }),
-      });
+    if (!scriptUrl.startsWith("https://script.google.com/")) {
+      return NextResponse.json(
+        { error: "Google Sheets integration is not configured" },
+        { status: 500 }
+      );
+    }
 
-      if (!response.ok) {
-        errors.push(`Google Sheets: ${response.status} ${response.statusText}`);
-      }
+    const response = await fetch(scriptUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8",
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        company: company || "",
+        service: service || "",
+        phone: phone || "",
+        website: website || "",
+        goals: goals || "",
+        message: finalMessage,
+        submittedAt,
+      }),
+    });
+
+    if (!response.ok) {
+      return NextResponse.json(
+        { error: `Google Sheets failed: ${response.status} ${response.statusText}` },
+        { status: 502 }
+      );
     }
   } catch (e) {
-    errors.push(`Google Sheets: ${e}`);
+    return NextResponse.json({ error: `Google Sheets failed: ${e}` }, { status: 502 });
   }
 
   // Log to Supabase
@@ -51,8 +64,8 @@ export async function POST(req: NextRequest) {
         email,
         company: company || null,
         service: service || null,
-        message,
-        submitted_at: new Date().toISOString(),
+        message: finalMessage,
+        submitted_at: submittedAt,
       });
       if (error) errors.push(`Supabase: ${error.message}`);
     }
@@ -68,7 +81,7 @@ export async function POST(req: NextRequest) {
       await resend.emails.send({
         from: "Braganda Enquiries <onboarding@resend.dev>",
         to: "hello@braganda.co.uk",
-        subject: `New enquiry from ${name}${company ? ` — ${company}` : ""}`,
+        subject: `New enquiry from ${name}${company ? ` - ${company}` : ""}`,
         html: `
           <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px;">
             <h2 style="color: #B12500; margin-bottom: 24px;">New Enquiry via braganda.co.uk</h2>
@@ -91,9 +104,19 @@ export async function POST(req: NextRequest) {
                 <td style="padding: 10px 0; border-bottom: 1px solid #eee; font-weight: bold; color: #1B1B1B;">Service</td>
                 <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #444;">${service}</td>
               </tr>` : ""}
+              ${phone ? `
+              <tr>
+                <td style="padding: 10px 0; border-bottom: 1px solid #eee; font-weight: bold; color: #1B1B1B;">Phone</td>
+                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #444;">${phone}</td>
+              </tr>` : ""}
+              ${website ? `
+              <tr>
+                <td style="padding: 10px 0; border-bottom: 1px solid #eee; font-weight: bold; color: #1B1B1B;">Website</td>
+                <td style="padding: 10px 0; border-bottom: 1px solid #eee; color: #444;">${website}</td>
+              </tr>` : ""}
               <tr>
                 <td style="padding: 10px 0; font-weight: bold; vertical-align: top; color: #1B1B1B;">Message</td>
-                <td style="padding: 10px 0; color: #444; line-height: 1.6;">${message.replace(/\n/g, "<br>")}</td>
+                <td style="padding: 10px 0; color: #444; line-height: 1.6;">${finalMessage.replace(/\n/g, "<br>")}</td>
               </tr>
             </table>
             <div style="margin-top: 32px; padding: 16px; background: #EFDED9; border-left: 4px solid #B12500;">
