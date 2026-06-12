@@ -7,7 +7,10 @@ export async function getAllPosts(): Promise<BlogPost[]> {
     .select('*')
     .order('published_at', { ascending: false })
 
-  if (error) throw error
+  if (error) {
+    console.error('Error fetching posts:', error)
+    return []
+  }
   return data ?? []
 }
 
