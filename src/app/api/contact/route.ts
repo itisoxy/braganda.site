@@ -24,6 +24,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
+console.log("SCRIPT_URL_USED:", scriptUrl);
+
     const response = await fetch(scriptUrl, {
       method: "POST",
       headers: {
@@ -41,6 +43,9 @@ export async function POST(req: NextRequest) {
         submittedAt,
       }),
     });
+
+    const responseText = await response.text();
+    console.log("SCRIPT_STATUS:", response.status, "SCRIPT_BODY:", responseText);
 
     if (!response.ok) {
       return NextResponse.json(
