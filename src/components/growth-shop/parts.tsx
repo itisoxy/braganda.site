@@ -40,8 +40,8 @@ export const faqSchema = (items: { q: string; a: string }[]) => ({
 
 export function ServiceCard({ s }: { s: Service }) {
   return (
-    <article className="group relative flex flex-col bg-white border-t-4 border-[#1B1B1B] hover:border-[#B12500] focus-within:border-[#B12500] transition-colors p-8 lg:p-10">
-      <h3 className="font-heading font-bold text-2xl leading-tight text-[#1B1B1B]">{s.name}</h3>
+    <article className="group relative flex flex-col bg-white border-t-4 border-[#1B1B1B] hover:border-[#B12500] focus-within:border-[#B12500] transition-colors p-7 lg:p-8">
+      <h4 className="font-heading font-bold text-2xl leading-tight text-[#1B1B1B]">{s.name}</h4>
       <p className="font-heading font-bold text-5xl tracking-[-2px] text-[#B12500] mt-5">{gbp(s.price)}</p>
       <p className="font-body text-sm text-[#5E5E5E] mt-2">
         {s.payNow < s.price ? `${gbp(s.payNow)} now, ${gbp(s.price - s.payNow)} on completion` : "One payment"}. {s.delivery}.

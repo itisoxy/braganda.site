@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { bundles, coreServices, gbp, getService, services, shopFaqs, SITE_URL } from "@/lib/growth-shop/catalog";
+import { bundles, gbp, getService, groups, services, shopFaqs, SITE_URL } from "@/lib/growth-shop/catalog";
 import { Faqs, faqSchema, h2, JsonLd, ServiceCard, Tick } from "@/components/growth-shop/parts";
 import TrackView from "@/components/growth-shop/TrackView";
 import { toItem } from "@/components/growth-shop/track";
 
 const title = "Growth Shop: Fixed-Price Websites, Landing Pages & AI Search | Braganda";
-const description = "Order expert digital growth services online. Landing pages and AI search optimisation from £250, business websites for £1,000. Clear scope, no retainers.";
+const description = "Order expert digital growth services online. Ads, local and AI search, landing pages and follow-up for £250, websites for £1,000. Clear scope, no retainers.";
 
 export const metadata: Metadata = {
   title,
@@ -53,7 +53,7 @@ export default function GrowthShopPage() {
 
       {/* Hero: the headline and the price list share the first screen */}
       <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-6 bg-white">
-        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-end">
+        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
           <div>
             <p className="label-text mb-6">Braganda Growth Shop</p>
             <h1 className="font-heading font-bold text-[clamp(44px,12.5vw,88px)] lg:text-[clamp(60px,6.6vw,88px)] leading-[0.95] tracking-[-0.045em] text-[#1B1B1B]">
@@ -68,19 +68,21 @@ export default function GrowthShopPage() {
           </div>
           <nav aria-label="Price list" className="bg-[#EFDED9] p-6 md:p-10">
             <p className="font-heading font-bold text-lg text-[#1B1B1B] pb-4 border-b-2 border-[#1B1B1B]">Price list</p>
-            <ul>
-              {services.map((s) => (
-                <li key={s.slug} className="border-b border-[#1B1B1B]/15 last:border-0">
-                  <Link href={`/growth-shop/${s.slug}`} className="group flex items-baseline justify-between gap-6 py-5">
-                    <span>
-                      <span className="block font-heading font-bold text-lg leading-snug text-[#1B1B1B] group-hover:text-[#B12500] transition-colors">{s.name}</span>
-                      <span className="block font-body text-sm text-[#5E4A45] mt-1">{s.delivery}</span>
-                    </span>
-                    <span className="font-heading font-bold text-2xl md:text-3xl tracking-[-1px] text-[#B12500] tabular-nums">{gbp(s.price)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {[...groups, { id: "bundle", title: "Bundle and save", services: bundles }].map((g) => (
+              <div key={g.id} className="pt-5 pb-3 border-b border-[#1B1B1B]/15 last:border-0 last:pb-0">
+                <p className="font-body text-sm text-[#5E4A45] mb-1">{g.title}</p>
+                <ul>
+                  {g.services.map((s) => (
+                    <li key={s.slug}>
+                      <Link href={`/growth-shop/${s.slug}`} className="group flex items-baseline justify-between gap-6 py-2">
+                        <span className="font-heading font-bold text-base md:text-lg leading-snug text-[#1B1B1B] group-hover:text-[#B12500] transition-colors">{s.name}</span>
+                        <span className="font-heading font-bold text-lg md:text-xl tracking-[-0.5px] text-[#B12500] tabular-nums">{gbp(s.price)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </nav>
         </div>
       </section>
@@ -99,8 +101,16 @@ export default function GrowthShopPage() {
       <section id="services" className="py-20 md:py-28 px-6 bg-[#F3F3F3] scroll-mt-16">
         <div className="max-w-[1280px] mx-auto">
           <h2 className={`${h2} text-[#1B1B1B] mb-12 max-w-3xl`}>Pick the problem you want to fix first.</h2>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">{coreServices.map((s) => <ServiceCard key={s.slug} s={s} />)}</div>
-          <p className="font-body text-base text-[#5E5E5E] mt-10 max-w-3xl leading-relaxed">
+          {groups.map((g) => (
+            <div key={g.id} id={g.id} className="grid grid-cols-1 lg:grid-cols-[1fr_3fr] gap-6 lg:gap-10 border-t-2 border-[#1B1B1B] pt-8 mb-16 scroll-mt-20">
+              <div>
+                <h3 className="font-heading font-bold text-3xl tracking-[-1px] text-[#1B1B1B]">{g.title}</h3>
+                <p className="font-body text-base text-[#5E5E5E] leading-relaxed mt-3 max-w-md">{g.body}</p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">{g.services.map((s) => <ServiceCard key={s.slug} s={s} />)}</div>
+            </div>
+          ))}
+          <p className="font-body text-base text-[#5E5E5E] max-w-3xl leading-relaxed">
             Need your website connected to a CRM with automated follow-up? That is our Digital Growth System, at £2,000.{" "}
             <Link href="/contact" className="text-[#B12500] font-medium underline underline-offset-4">Tell us what you need</Link> and we will confirm the scope with you.
           </p>
