@@ -10,7 +10,7 @@ const pricingCategories = [
   {
     category: "Web Development",
     tiers: [
-      { name: "Starter Site", desc: "3-5 page brochure site", type: "Project", monthly: null, oneOff: 2000 },
+      { name: "Starter Site", desc: "3-5 page custom-designed site", type: "Project", monthly: null, oneOff: 2000 },
       { name: "Growth Site", desc: "5-10 pages, custom design", type: "Project", monthly: null, oneOff: 4000 },
       { name: "Pro Site", desc: "10+ pages, brand-aligned custom build", type: "Project", monthly: null, oneOff: 7500 },
     ],
@@ -34,7 +34,7 @@ const pricingCategories = [
   {
     category: "Landing Pages",
     tiers: [
-      { name: "Single LP", desc: "Mobile-optimised, lead-focused landing page", type: "One-off", monthly: null, oneOff: 200 },
+      { name: "Single LP", desc: "Mobile-optimised, lead-focused landing page", type: "One-off", monthly: null, oneOff: 250 },
     ],
   },
   {
