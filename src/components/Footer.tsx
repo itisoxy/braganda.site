@@ -20,6 +20,7 @@ export default function Footer() {
             <h4 className="font-heading font-bold text-xs uppercase tracking-[3.6px] text-[#B12500] mb-4">Services</h4>
             <ul className="space-y-2">
               {[
+                { label: "Growth Shop", href: "/growth-shop" },
                 { label: "Websites", href: "/services/websites" },
                 { label: "SEO", href: "/about#services" },
                 { label: "GEO", href: "/about#services" },
@@ -65,6 +66,7 @@ export default function Footer() {
                 { label: "Blog", href: "/blog" },
                 { label: "Contact", href: "/contact" },
                 { label: "Free Audit", href: "/audit" },
+                { label: "Privacy", href: "/privacy" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-sm font-body text-white/60 hover:text-white transition-colors">

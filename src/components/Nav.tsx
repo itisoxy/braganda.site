@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 
 const navItems = [
+  { label: "Growth Shop", href: "/growth-shop" },
   { label: "Services", href: "/about#services", children: [
     { label: "All Services", href: "/about#services" },
     { label: "Websites", href: "/services/websites" },
@@ -48,7 +49,7 @@ export default function Nav() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
           {navItems.map((item) => (
             <div
               key={item.label}
@@ -58,7 +59,7 @@ export default function Nav() {
             >
               <Link
                 href={item.href}
-                className={`flex items-center gap-1 text-sm font-medium font-heading tracking-wide uppercase transition-colors ${
+                className={`flex items-center gap-1 whitespace-nowrap text-sm font-medium font-heading tracking-wide uppercase transition-colors ${
                   pathname.startsWith(item.href) ? "text-[#B12500]" : "text-[#1B1B1B] hover:text-[#B12500]"
                 }`}
               >
@@ -97,13 +98,13 @@ export default function Nav() {
         <div className="hidden lg:flex items-center gap-4">
           <Link
             href="/audit"
-            className="text-sm font-heading font-semibold uppercase tracking-wide text-[#B12500] hover:underline"
+            className="whitespace-nowrap text-sm font-heading font-semibold uppercase tracking-wide text-[#B12500] hover:underline"
           >
             Free Audit
           </Link>
           <Link
             href="/contact"
-            className="bg-[#B12500] text-white text-sm font-heading font-bold uppercase tracking-wide px-5 py-2.5 hover:bg-[#8f1d00] transition-colors"
+            className="whitespace-nowrap bg-[#B12500] text-white text-sm font-heading font-bold uppercase tracking-wide px-5 py-2.5 hover:bg-[#8f1d00] transition-colors"
           >
             Start a Project
           </Link>
