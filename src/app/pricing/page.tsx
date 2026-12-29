@@ -135,7 +135,7 @@ export default function PricingPage() {
           <div className="border border-[#E5E5E5] p-8">
             <span className="w-3 h-3 bg-[#B12500] block mb-4" />
             <h3 className="font-heading font-bold text-lg uppercase text-[#1B1B1B] mb-3">50/50 Payment</h3>
-            <p className="font-body text-sm text-[#737373] leading-relaxed">50% on project start. 50% on delivery. No payment until you&apos;re satisfied with the result.</p>
+            <p className="font-body text-sm text-[#737373] leading-relaxed">50% on project start. 50% on delivery.</p>
           </div>
           <div className="border border-[#E5E5E5] p-8">
             <span className="w-3 h-3 bg-[#B12500] block mb-4" />
