@@ -51,12 +51,11 @@ export default function GrowthShopPage() {
         }}
       />
 
-      {/* Hero: the headline and the price list share the first screen */}
       <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-6 bg-white">
-        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-center">
+        <div className="max-w-[1280px] mx-auto">
           <div>
             <p className="label-text mb-6">Braganda Growth Shop</p>
-            <h1 className="font-heading font-bold text-[clamp(44px,12.5vw,88px)] lg:text-[clamp(60px,6.6vw,88px)] leading-[0.95] tracking-[-0.045em] text-[#1B1B1B]">
+            <h1 className="font-heading font-bold text-[clamp(44px,12.5vw,120px)] leading-[0.95] tracking-[-0.045em] text-[#1B1B1B]">
               Get found.<br />Get noticed.<br /><span className="text-[#B12500]">Get customers.</span>
             </h1>
             <p className="font-body text-lg text-[#5E5E5E] max-w-xl mt-8 leading-relaxed">
@@ -66,24 +65,6 @@ export default function GrowthShopPage() {
               Shop services <ArrowRight className="w-4 h-4" aria-hidden />
             </a>
           </div>
-          <nav aria-label="Price list" className="bg-[#EFDED9] p-6 md:p-10">
-            <p className="font-heading font-bold text-lg text-[#1B1B1B] pb-4 border-b-2 border-[#1B1B1B]">Price list</p>
-            {[...groups, { id: "bundle", title: "Bundle and save", services: bundles }].map((g) => (
-              <div key={g.id} className="pt-5 pb-3 border-b border-[#1B1B1B]/15 last:border-0 last:pb-0">
-                <p className="font-body text-sm text-[#5E4A45] mb-1">{g.title}</p>
-                <ul>
-                  {g.services.map((s) => (
-                    <li key={s.slug}>
-                      <Link href={`/growth-shop/${s.slug}`} className="group flex items-baseline justify-between gap-6 py-2">
-                        <span className="font-heading font-bold text-base md:text-lg leading-snug text-[#1B1B1B] group-hover:text-[#B12500] transition-colors">{s.name}</span>
-                        <span className="font-heading font-bold text-lg md:text-xl tracking-[-0.5px] text-[#B12500] tabular-nums">{gbp(s.price)}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
         </div>
       </section>
 
