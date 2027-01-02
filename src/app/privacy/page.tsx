@@ -8,9 +8,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/privacy` },
 };
 
-// DRAFT FOR APPROVAL: check this against the tools actually in use, and add the trader's legal name and address, before launch.
+// Keep this in step with the tools actually in use, and update the trader details if they change.
 const sections = [
-  { h: "Who is responsible for your data", p: ["Braganda, a sole trader based in England, is the controller of the personal information you give us through this website. Contact hello@braganda.co.uk with any question about it."] },
+  { h: "Who is responsible for your data", p: ["Oksana Senior, a sole trader trading as Braganda, of Unit A, 82 James Carter Road, Mildenhall, Bury St Edmunds, IP28 7DE, is the controller of the personal information you give us through this website. Contact hello@braganda.co.uk with any question about it."] },
   { h: "What we collect", p: ["Enquiries: your name, email address, company and what you tell us in a form or email.", "Orders: your name, email address, business name, website, what you bought, how much you paid and your questionnaire answers.", "Payments: Stripe processes your card. We receive confirmation of payment, never your full card number.", "Website use: we use Google Tag Manager and Google Analytics to understand how the site is used and which campaigns bring visitors."] },
   { h: "Why we use it", p: ["To answer enquiries and carry out your order (contract, or steps before a contract).", "To keep financial records (legal obligation).", "To keep the website secure and run our business (legitimate interests).", "To measure website use (consent, where the law requires it)."] },
   { h: "Who processes it for us", p: ["Stripe (payments), Supabase (order records), Google (enquiry records and analytics), Resend (email) and Vercel (website hosting). We may also use our own automation software to manage orders.", "Some of these companies process data outside the UK, using safeguards recognised by UK law. We don't sell your personal information."] },

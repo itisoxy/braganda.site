@@ -84,7 +84,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Braganda. All rights reserved.
           </p>
           <p className="text-xs font-body text-white/40">
-            Registered in England &amp; Wales · braganda.co.uk
+            Based in England · braganda.co.uk
           </p>
         </div>
       </div>
