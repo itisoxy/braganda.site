@@ -8,6 +8,7 @@ export type Order = {
   service_slug: string;
   email: string;
   name: string | null;
+  phone: string | null;
   business_name: string | null;
   website: string | null;
   amount_total: number;
@@ -67,7 +68,7 @@ export const notifyOwner = (o: Order, s: Service) =>
       "New Growth Shop sale",
       table([
         ["Service", s.name], ["Paid", pounds(o.amount_total)], ["Invoice on completion", o.balance_due ? pounds(o.balance_due) : ""],
-        ["Name", o.name], ["Business", o.business_name], ["Email", o.email], ["Website", o.website],
+        ["Name", o.name], ["Business", o.business_name], ["Email", o.email], ["Phone", o.phone], ["Website", o.website],
         ["Came from", Object.entries(o.attribution).map(([k, x]) => `${k}: ${x}`).join("\n")], ["Stripe session", o.stripe_session_id],
       ]) + p("The questionnaire will arrive in a separate email."),
     ),
@@ -90,7 +91,7 @@ export async function logToSheet(o: Order, s: Service) {
   const r = await fetch(env.sheetUrl, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ name: o.name ?? "", email: o.email, company: o.business_name ?? "", service: `Growth Shop: ${s.name}`, phone: "", website: o.website ?? "", goals: "", message: summary, submittedAt: new Date().toISOString() }),
+    body: JSON.stringify({ name: o.name ?? "", email: o.email, company: o.business_name ?? "", service: `Growth Shop: ${s.name}`, phone: o.phone ?? "", website: o.website ?? "", goals: "", message: summary, submittedAt: new Date().toISOString() }),
     signal: AbortSignal.timeout(10_000),
   });
   if (!r.ok) throw new Error(`Google Sheet: ${r.status}`);

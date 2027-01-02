@@ -41,6 +41,7 @@ async function fulfil(session: Stripe.Checkout.Session, service: Service, email:
     service_slug: service.slug,
     email,
     name: session.customer_details?.name ?? null,
+    phone: session.customer_details?.phone ?? null,
     business_name: field("business"),
     website: field("website"),
     amount_total: session.amount_total ?? 0,

@@ -30,6 +30,7 @@ export async function POST(request: Request) {
         },
       }],
       customer_creation: "always",
+      phone_number_collection: { enabled: true },
       allow_promotion_codes: true,
       custom_fields: [
         { key: "business", label: { type: "custom", custom: "Business name" }, type: "text" },

@@ -8,6 +8,7 @@ create table if not exists public.growth_shop_orders (
   service_slug text not null,
   email text not null,
   name text,
+  phone text,
   business_name text,
   website text,
   amount_total integer not null,             -- pence paid at checkout
@@ -23,6 +24,8 @@ create table if not exists public.growth_shop_orders (
   n8n_notified_at timestamptz,
   created_at timestamptz not null default now()
 );
+
+alter table public.growth_shop_orders add column if not exists phone text;
 
 create table if not exists public.growth_shop_onboarding (
   stripe_session_id text primary key,
