@@ -29,7 +29,7 @@ export const baseUrl =
 export function shopMode(): "off" | "test" | "live" {
   if (!env.webhookSecret || !env.supabaseUrl || !env.supabaseKey || !env.resendKey || !env.fromEmail) return "off";
   if (/^(sk|rk)_test_/.test(env.stripeSecret)) return process.env.VERCEL_ENV === "production" ? "off" : "test";
-  if (/^(sk|rk)_live_/.test(env.stripeSecret) && v("GROWTH_SHOP_LIVE") === "true") return "live";
+  if (/^(sk|rk)_live_/.test(env.stripeSecret) && v("GROWTH_SHOP_LIVE").toLowerCase() === "true") return "live";
   return "off";
 }
 
